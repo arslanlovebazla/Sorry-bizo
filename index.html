@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bazla ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fffafb;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #444;
+            overflow-x: hidden;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        h1 { color: #d63384; font-size: 2.5rem; margin-bottom: 20px; }
+        p { font-size: 1.2rem; line-height: 1.6; max-width: 600px; }
+
+        .heart {
+            color: #e63946;
+            font-size: 50px;
+            animation: beat 1.2s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .scroll-hint {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .apology-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #ffeef2;
+        }
+
+        .highlight { color: #d63384; font-weight: bold; }
+
+        #finalBtn {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="section">
+        <div class="heart">❤️</div>
+        <h1>Hey Bazla...</h1>
+        <p>I know you're upset, and honestly, I hate myself for being the reason behind that silence since 12:00 PM yesterday.</p>
+        <div class="scroll-hint">Please scroll down, I have something to say... ↓</div>
+    </div>
+
+    <div class="section" style="background-color: #f8f9fa;">
+        <div class="apology-box">
+            <h1>I'm Truly Sorry</h1>
+            <p>Mera woh mazak behuda tha, aur mujhe us waqt ehsas nahi hua ke meri baatein aapko kitna takleef degi. <span class="highlight">I crossed the line</span>, and for that, I am genuinely ashamed.</p>
+            <p>Aapki smile mere liye sab kuch hai, aur usi smile ko mujhse behtar koi nahi jaanta. Meri galti ne usse cheen liya.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h1>A Promise from Arslan</h1>
+        <p>Arslan is nothing without his Bazla. Main waada karta hoon ke dobara kabhi aisi galti nahi hogi jo meri sab se pyaari insaan ko rula de ya naraz kare.</p>
+        <p style="font-style: italic;">"Tumhare bina mera har din adhoora hai..."</p>
+        
+        <button id="finalBtn" onclick="showLove()">I Forgive You? ✨</button>
+        <div id="loveMsg" style="display:none; margin-top: 20px; font-size: 1.5rem; color: #d63384;">
+            Thank you, Bazla! I love you the most. ❤️😭
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function showLove() {
+            document.getElementById('loveMsg').style.display = 'block';
+            document.getElementById('finalBtn').style.display = 'none';
+            
+            // Confetti hearts
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
